@@ -1,0 +1,91 @@
+{
+	"info": {
+		"_postman_id": "25d793c2-70a2-4b00-af3b-22243a67ddb3",
+		"name": "Controle de Acesso QA",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38350724"
+	},
+	"item": [
+		{
+			"name": "CT01a - Login Admin (200 OK)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "CT01b - Relatorio Gerencial como Admin (200 OK)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "CT02 - Login Operador (200 OK)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "CT03 - Login Senha Incorreta (401 Unauthorized)",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "CT04 - Relatorio Gerencial como Operador (403 Forbidden)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code é 403 Forbidden\", function () {\r",
+							"    pm.response.to.have.status(403);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Bloqueio RBAC com mensagem esperada\", function () {\r",
+							"    const json = pm.response.json();\r",
+							"    pm.expect(json.detail).to.eql(\"Acesso negado: permissão exclusiva para administradores\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "perfil",
+						"value": "operador",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/relatorio-gerencial",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"relatorio-gerencial"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
