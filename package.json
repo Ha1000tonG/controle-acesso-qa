@@ -1,0 +1,19 @@
+{
+  "name": "controle-acesso-qa",
+  "version": "1.0.0",
+  "description": "Aplicação web de Controle de Acesso baseado em Perfis (RBAC) desenvolvida para portfólio de QA, com foco em testes automatizados de API (Postman) e Interface E2E (Cypress).",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^16.4.0"
+  }
+}
