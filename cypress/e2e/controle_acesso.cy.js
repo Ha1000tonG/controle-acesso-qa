@@ -2,10 +2,16 @@ describe('Controle de Acesso (RBAC) - Testes E2E', () => {
   const realizarLogin = (usuario, senha) => {
     cy.get('input[placeholder="Digite seu usuário"]')
       .should('be.visible')
-      .type(usuario);
+      .clear()
+      .type(usuario)
+      .should('have.value', usuario)
+      .blur();
     cy.get('input[placeholder="Digite sua senha"]')
       .should('be.visible')
-      .type(senha);
+      .clear()
+      .type(senha)
+      .should('have.value', senha)
+      .blur();
     cy.contains('button', 'Entrar').should('be.visible').click();
   };
 
@@ -21,15 +27,17 @@ describe('Controle de Acesso (RBAC) - Testes E2E', () => {
       'be.visible'
     );
     cy.contains('Consultas Operacionais').should('be.visible');
-    cy.contains('Área Gerencial (Restrita)').should('be.visible');
+    cy.contains('Área Gerencial (Restrita)')
+      .scrollIntoView()
+      .should('be.visible');
 
     cy.contains('button', 'Gerar Relatório Gerencial')
       .should('be.visible')
       .click();
 
-    cy.contains('R$ 150.000,00').should('be.visible');
-    cy.contains('42').should('be.visible');
-    cy.contains('Conforme').should('be.visible');
+    cy.contains('R$ 150.000,00').scrollIntoView().should('be.visible');
+    cy.contains('42').scrollIntoView().should('be.visible');
+    cy.contains('Conforme').scrollIntoView().should('be.visible');
   });
 
   it('CT02 - Deve realizar login como Operador com acesso restrito à área gerencial', () => {
